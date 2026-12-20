@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="940" height="360" viewBox="0 0 940 360">
+  <title>Layered caption with a transparent cutout</title>
+  <defs>
+    <!-- Change the lower line once. Both instances use this shape. -->
+    <text id="script-line" x="470" y="308" text-anchor="middle" font-family="Instrument Serif, Times New Roman, serif" font-style="italic" font-size="207" letter-spacing="-4">like this</text>
+    <mask id="letter-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="940" height="360">
+      <rect width="940" height="360" fill="white"/>
+      <use xlink:href="#script-line" fill="black" stroke="black" stroke-width="17" stroke-linejoin="round"/>
+    </mask>
+    <filter id="soft-shadow" x="-20%" y="-30%" width="140%" height="160%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-opacity=".7"/>
+    </filter>
+  </defs>
+  <g fill="white" filter="url(#soft-shadow)">
+    <text x="465" y="182" text-anchor="middle" mask="url(#letter-cut)" font-family="Montserrat, Arial Black, sans-serif" font-weight="900" font-size="161" letter-spacing="-9">LAYERED</text>
+    <use xlink:href="#script-line"/>
+  </g>
+</svg>

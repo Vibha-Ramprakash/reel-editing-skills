@@ -6,7 +6,7 @@ Start with a talking-head clip and one reel you love. These three skills help yo
 
 | Skill | Try it on your first clip |
 | --- | --- |
-| [Reel designer](skills/reel-designer/SKILL.md) | Compare clean and layered captions on the same five seconds. |
+| [Reel designer](skills/reel-designer/SKILL.md) | Compare clean and layered captions on the same five seconds. Try the [editable SVG cutout](skills/reel-designer/layered.svg). |
 | [Reel animator](skills/reel-animator/SKILL.md) | Time a typed phrase, a card behind your head and a punch-in to your voice. Includes a [Remotion component](skills/reel-animator/SpokenBeat.tsx). |
 | [Hop effects](skills/hop-effects/SKILL.md) | Choose from [Hop’s effects library](https://hopstudio.app/effects/), copy a starter prompt and match it to a specific word or gesture. |
 
