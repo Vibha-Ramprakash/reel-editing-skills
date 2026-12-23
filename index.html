@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reel editing skills</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;800&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1612);--ink:light-dark(#1d1612,#fff6ea);--soft:light-dark(#fff3cf,#2c211b);--link:light-dark(#a8321c,#ffb59f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:24px}body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 Montserrat,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1080px;margin:auto}.y{background:#ffd23f;color:#1d1612}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}h1,h2{font-weight:800;line-height:1.08;margin:0 0 16px;text-wrap:balance}h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(26px,3.6vw,36px)}h3{font-size:18px;margin:28px 0 8px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}figure{margin:0}img{width:100%;display:block;border-radius:14px}figcaption{font-size:14px;font-weight:600;margin-top:8px}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}nav a{background:#1d1612;color:#fff;border-radius:99px;padding:11px 18px;font-weight:600;text-decoration:none}a{color:var(--link)}
+details{border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}details:last-child{border-bottom:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}summary{cursor:pointer;padding:18px 0;min-height:44px}summary span{display:inline-block;vertical-align:top;width:calc(100% - 28px)}summary b{display:block;font-size:20px;font-weight:800}
+.box{background:var(--soft);border-radius:14px;padding:14px;margin:8px 0 20px}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 0;font:14px/1.6 ui-monospace,Menlo,monospace;max-height:440px;overflow:auto}
+button{font:600 16px Montserrat,Arial,sans-serif;background:#c33c22;color:#fff;border:0;border-radius:99px;padding:0 20px;min-height:44px;cursor:pointer}:focus-visible{outline:3px solid #c33c22;outline-offset:3px}
+.libs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 48px}.libs .lead{grid-column:1/-1;margin:0}ul,ol{padding-left:22px}li{margin:0 0 12px}code{overflow-wrap:anywhere;font-size:.92em}p{max-width:68ch}
+@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr)}}</style></head><body>
+<header class="band y"><div class="in hero"><div><h1>Teach Claude to edit your reels</h1><p>The five skills from my reel, the prompts I start with, and the sounds and fonts I use. Copy what you need. No email, no signup.</p><nav><a href="#skills">Skills</a><a href="#prompts">Prompts</a><a href="#setup">Setup</a><a href="#libraries">Sounds and fonts</a></nav></div>
+<div class="pair"><figure><img src="img/without.jpg" alt="The clip with a default caption"><figcaption>Example: default look</figcaption></figure><figure><img src="img/with.jpg" alt="The same clip in my editing style"><figcaption>Example: my look</figcaption></figure></div></div></header>
+<main><section class="band" id="skills"><div class="in"><h2>The five skills</h2><p>A skill is a text file Claude reads before it starts working. Tap one to open it.</p><details><summary><span><b>The editor</b>Finds your best takes, cuts pauses and ums, and puts captions on your words, never on your face.</span></summary><div class="box"><button class="cp" data-c="s-editor">Copy this skill</button><pre id="s-editor">---
+name: editor
+description: Cut a raw talking-head take into a clean reel and caption it. Use when the user drops a raw clip and asks for a cut, the best takes, pause or filler removal, or captions.
+---
+
+# The editor
+
+Read the words first. Never cut from a guess.
+
+1. **Transcribe with word timings.** With Whisper installed: `whisper take.mov --model small --word_timestamps True --output_format json --output_dir edit`. Save every word with its start and end.
+2. **Find the retakes.** When a sentence is said more than once, keep the last complete, clean version. If its ending is swallowed, use the one before. List what you dropped and why.
+3. **Cut pauses, ums, errs and restarts.** Cut only in silence, never inside a word. Leave about 0.08 s before a word and 0.12 s after it. Keep a pause that makes a line land. If a cut makes the voice sound rushed, undo it.
+4. **Show the cut list before you render.** One row per piece: source in, source out, the exact words. Never change what the speaker means.
+5. **Captions.**
+   - One word or one short phrase at a time, on the word&#x27;s own start time.
+   - One font, one size, one spot. Start with Montserrat 800, about 74 px on a 1080 × 1920 canvas. Avoid the default system font.
+   - Never on the face. Check the eyes, mouth and chin in every shot. Move the shot before you move the caption.
+   - Colour only the phrase that carries the point, about one word in three at most.
+   - Soft shadow, no black box.
+6. **Check the last word** of every piece by playing the join at normal speed.
+
+Return the cut list, the word timings and an editable project. Keep the original file untouched.</pre></div></details><details><summary><span><b>The motion designer</b>Punches in on your point and puts real websites and logos behind you.</span></summary><div class="box"><button class="cp" data-c="s-motion-designer">Copy this skill</button><pre id="s-motion-designer">---
+name: motion-designer
+description: Add punch-ins, real websites, real logos and graphics behind the speaker, timed to spoken words. Use when a reel needs motion, a page or tool shown on screen, or a zoom on a point.
+---
+
+# The motion designer
+
+Everything moves because of a word. If you cannot name the word, leave it out.
+
+1. **List the cues.** Go through the word timings. Mark each tool, website, number and punch line with its start time.
+2. **Cut the speaker out of the background** so things can sit behind them. Use a video background remover and keep the result as a transparent layer. Look at a fast hand and at the hair before you go on.
+3. **When a website or tool is named, show the real page.** Take a sharp capture of the official page. Place it behind the speaker and highlight the sentence that proves the point. If you have no access, rebuild the screen and label it &quot;Recreated example&quot;.
+4. **Punch in on the lines that matter.** Three to five per minute. Land on the stressed syllable, then hold. No constant slow zoom.
+5. **Use real logos.** Take them from the brand&#x27;s own press page or a free icon library such as Simple Icons. Do not redraw or recolour them. One simple entrance: scale from 0.8 to 1 in 8 to 10 frames, or draw the outline and fill it.
+6. **Keep it readable.** Screens straight, one message per screen, nothing over the face, clear of the app buttons at the right and bottom.
+
+Works with Remotion. Export a still before, on and after each move and look at them.</pre></div></details><details><summary><span><b>The sound designer</b>Matches each sound to what is on screen and keeps your voice on top.</span></summary><div class="box"><button class="cp" data-c="s-sound-designer">Copy this skill</button><pre id="s-sound-designer">---
+name: sound-designer
+description: Pick, make and place sound effects for a reel and balance them under the voice. Use after the picture is cut, or when the user asks for sound effects, music or a mix.
+---
+
+# The sound designer
+
+A sound belongs to something you can see.
+
+| On screen | Sound |
+|---|---|
+| a cursor clicks | a small click |
+| a screen changes | one soft whoosh, used rarely |
+| a word or card lands | a light pop |
+| something heavy drops | an impact thud |
+| typing | quiet key taps |
+| a win or a result | a short sparkle |
+
+1. **List every visible event with its time.** Give a sound to the ones that matter. Leave some moments silent.
+2. **Get the sound.** Make one with earshot: `earshot make &quot;a small mouse click&quot; -o click.ogg`. Or pick one from a free library and note its licence in `edit/sounds.csv` (file, source, licence, credit needed).
+3. **Line up the peak of the sound** with the frame where the thing lands. The start of the file is not the peak.
+4. **Vary repeats.** Do not use the same pop six times in a row.
+5. **Protect the voice.** Effects sit well under it. Turn music down while someone talks:
+
+```sh
+ffmpeg -i voice.wav -i music.wav -filter_complex &quot;[0:a]asplit=2[v][k];[1:a][k]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=300[m];[v][m]amix=inputs=2:normalize=0[a]&quot; -map &quot;[a]&quot; mix.wav
+```
+
+6. **Finish near −14 LUFS** with peaks under −1 dB: `ffmpeg -i mix.wav -af loudnorm=I=-14:TP=-1:LRA=11 -ar 48000 final.wav`.
+
+Every word must be clear on a phone speaker. If you have to choose, the voice wins.</pre></div></details><details><summary><span><b>Taste</b>Studies reels you love and saves what it learns as your own style.</span></summary><div class="box"><button class="cp" data-c="s-taste">Copy this skill</button><pre id="s-taste">---
+name: taste
+description: Study reels the user loves and turn them into a reusable editing style. Use when the user shares a reference reel, asks to learn a style, or says &quot;edit this in my style&quot;.
+---
+
+# Taste
+
+You are learning how a reel is edited. You are not copying the reel.
+
+1. **Open the reel.** Use the user&#x27;s own file, or a video tool such as `/watch` in Claude Code. Say what you could and could not see or hear.
+2. **Go frame by frame.** The first five seconds every quarter second, then every change. Write one row per beat:
+
+| time | words said | layout | caption (font, size, colour, place) | cut or transition | motion | sound |
+|---|---|---|---|---|---|---|
+
+3. **Write down the logic.** Why does the picture change here? How often? What stays still? How long can you read each thing?
+4. **Save it as a style** in `styles/&lt;name&gt;/STYLE.md`: the five rules that make it feel the way it does, caption settings, pace (changes per ten seconds), which kind of line gets which visual, sounds, and a &quot;never do&quot; list.
+5. **Mix it with the user&#x27;s own look.** Keep their fonts, colours, words, footage and proof. Never reuse the other creator&#x27;s clips, face, voice, logo or text.
+6. **When the user corrects an edit, update the style file.** That is how the library gets better.
+
+When the user says &quot;edit this in my style&quot;, read `styles/` first, pick the style that fits the script and say why in one line.</pre></div></details><details><summary><span><b>The checker</b>Watches the finished edit before you do and fixes what is off.</span></summary><div class="box"><button class="cp" data-c="s-checker">Copy this skill</button><pre id="s-checker">---
+name: checker
+description: Watch a finished edit before the user does and fix what is off. Use after every render, or when the user asks to check a reel.
+---
+
+# The checker
+
+Check the finished file, not the project. Do not say &quot;looks good&quot; without looking.
+
+1. **Watch it.** Make a contact sheet and look at every tile: `ffmpeg -i reel.mp4 -vf &quot;fps=2,scale=216:-2,tile=8x6&quot; sheet_%02d.jpg`. Then look at the frame before and after each cut at full size.
+2. **Picture**
+   - Is a caption on the face, cut off, or lost on a light background?
+   - Is a caption or logo under the app buttons at the right or bottom?
+   - Are there black frames, a jump, or a half-finished animation?
+   - Is each screen up long enough to read?
+3. **Sound**
+   - Does a cut land inside a word? Transcribe the finished file and compare it with the cut list.
+   - Is the voice clear over music and effects?
+   - Loudness: `ffmpeg -i reel.mp4 -af ebur128=peak=true -f null -`. Aim for about −14 LUFS and peaks under −1 dB.
+   - Do the lips match at the start, the middle and the end?
+4. **Truth**
+   - Does each number on screen match its source? Are rebuilt screens labelled? Is the spelling right?
+5. **Fix and check again.** Fix one thing, render that part, look again. Stop after three rounds and tell the user what is left.
+
+Report: what you checked, what you fixed with the time, and what you could not check.</pre></div></details></div></section>
+<section class="band" style="background:var(--soft)" id="prompts"><div class="in" style="--soft:var(--bg)"><h2>The prompts</h2><h3>Build your style library (the one in the reel)</h3><div class="box"><button class="cp" data-c="p0">Copy prompt</button><pre id="p0">Watch these reels frame by frame. Write down the captions, cuts, sounds and motion. Save it as a style in my library, so I can say &quot;edit this in my style&quot; next time.</pre></div><h3>Start an edit</h3><div class="box"><button class="cp" data-c="p1">Copy prompt</button><pre id="p1">Use the editor, motion-designer, sound-designer, taste and checker skills. My raw clip is in raw/. Edit it in my style. First show me the cut list and a storyboard with one row per beat: time, my words, what we see, what we hear. Wait for my OK before you render. Then run the checker on the finished file and fix what it finds.</pre></div><h3>Fix one thing</h3><div class="box"><button class="cp" data-c="p2">Copy prompt</button><pre id="p2">At [time], [what is wrong]. Fix only that part. Then add the rule to my style file so it does not happen again.</pre></div></div></section>
+<section class="band" id="setup"><div class="in"><h2>Set it up</h2><p>A skill is a text file Claude reads before it starts working. You need Claude Code (the Code tab in the Claude desktop app works too).</p><ol><li><b>Make one folder for your reel.</b> Put your clip in <code>raw/</code>. Keep the original safe somewhere else.</li><li><b>Add the five skills.</b> <a href="https://github.com/Vibha-Ramprakash/reel-editing-skills/archive/refs/heads/main.zip" target="_blank" rel="noopener">Download the kit</a>, open a terminal in it and run: <div class="box"><button class="cp" data-c="cmd">Copy</button><pre id="cmd">mkdir -p .claude/skills raw edit styles
+cp -R skills/editor skills/motion-designer skills/sound-designer skills/taste skills/checker .claude/skills/</pre></div> No terminal? Drop the kit folder into Claude Code and say: "Install these five skills in this project."</li><li><b>Give it the tools.</b> Ask: "Check that ffmpeg, Whisper and a video renderer are installed. Tell me what is missing before you install anything."</li><li><b>Teach it your taste.</b> Paste prompt 1 with two or three reels you love.</li><li><b>Edit.</b> Paste prompt 2. Say yes to the storyboard before it renders.</li><li><b>Correct it.</b> Your first edit will need notes. Paste prompt 3 each time, so your style file learns.</li></ol><p><b>It drafts, you decide.</b> Start with a 15 second clip.</p></div></section>
+<section class="band" style="background:var(--soft)" id="libraries"><div class="in"><h2>Sounds, music, fonts and logos</h2><div class="libs"><p class="lead">Licences can change. Check the page before you use a file, most of all for a paid brand post.</p><section><h3>Sounds</h3><ul><li><a href="https://github.com/Leonxlnx/earshot" target="_blank" rel="noopener"><b>earshot</b></a>: makes 922 sounds on your own computer. The tool is MIT licensed, and its page says every sound it makes is yours to use.</li><li><a href="https://freesound.org" target="_blank" rel="noopener"><b>Freesound</b></a>: a huge library, and each sound has its own licence. CC0 needs no credit. "Attribution" needs credit. "Attribution NonCommercial" is not for brand deals or ads. Filter by licence before you search.</li></ul></section><section><h3>Music</h3><p>I add the song inside Instagram when I post, quietly, about 20 under my voice at 100. Recent ones: "Can You Hear The Music" (Ludwig Göransson), Vivaldi's "Summer, 3. Presto" (Dover Quartet) and "Carol of the Bells" (Mike Block). A song in the app is cleared for use in the app. Business accounts and paid posts can have a smaller choice.</p></section><section><h3>Fonts</h3><ul><li><a href="https://fonts.google.com/specimen/Montserrat" target="_blank" rel="noopener"><b>Montserrat</b></a>: my captions, weight 800. Open Font License.</li><li><a href="https://fonts.google.com/specimen/Anton" target="_blank" rel="noopener"><b>Anton</b></a>: the giant words behind my head. Open Font License.</li><li><a href="https://fonts.google.com" target="_blank" rel="noopener"><b>Google Fonts</b></a>: free for commercial use, licence on each font's page.</li><li><a href="https://github.com/Vibha-Ramprakash/claude-caption-styles" target="_blank" rel="noopener"><b>My caption styles</b></a>: free for your own reels. Personal use only, see the licence there.</li></ul></section><section><h3>Logos</h3><ul><li><a href="https://simpleicons.org" target="_blank" rel="noopener"><b>Simple Icons</b></a>: thousands of brand icons as SVG. The files are CC0. The logos still belong to the brands, so follow each brand's rules.</li><li>The brand's own press page is best when it has one.</li></ul></section><section><h3>Tools the skills can use</h3><ul><li><a href="https://github.com/remotion-dev/skills" target="_blank" rel="noopener"><b>Remotion skills</b></a> for motion. Remotion is free for individuals and small teams. Larger companies need a <a href="https://www.remotion.dev/docs/license" target="_blank" rel="noopener">licence</a>.</li><li><a href="https://github.com/bradautomates/claude-video" target="_blank" rel="noopener"><b>claude-video</b></a> (<code>/watch</code>): lets Claude look at a video. MIT. Works in Claude Code, not in the normal Claude chat.</li></ul></section></div></div></section></main>
+<footer class="band y"><div class="in"><h2>Don't want to set anything up?</h2><p>I'm building Hop, a video editor you talk to. The waitlist is free.</p><nav><a href="https://hopstudio.app/?utm_source=free&utm_medium=kit&utm_campaign=edit#join">Join the Hop waitlist</a></nav></div></footer>
+<script>{for(const b of document.querySelectorAll('.cp'))b.onclick=async()=>{const t=b.textContent,p=document.getElementById(b.dataset.c);try{await navigator.clipboard.writeText(p.textContent);b.textContent='Copied'}catch(e){getSelection().selectAllChildren(p);b.textContent='Selected, now copy'}setTimeout(()=>b.textContent=t,1600)}}</script></body></html>
